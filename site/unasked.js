@@ -115,9 +115,8 @@ export function site(pattern) {
   if (!host || host.includes("*")) return null;
   let shown;
   try {
-    shown = new URL("http://" + host + "/").hostname;
-    host = shown.replace(/\.$/, "");
-    shown = readable(shown);
+    host = new URL("http://" + host + "/").hostname.replace(/\.$/, "");
+    shown = readable(host);
   } catch { return null; }
   const ip = /^[\d.]+$|^\[/.test(host);
   const end = ip ? 0 : ending(host);

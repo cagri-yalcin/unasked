@@ -7,7 +7,7 @@ import tempfile
 from playwright.sync_api import sync_playwright
 
 
-def warnings(manifests: list[dict]) -> list[list[str]]:
+def warnings(manifests: list[dict]) -> tuple[str, list[list[str]]]:
     d = pathlib.Path(tempfile.mkdtemp())
     (d / "manifest.json").write_text(
         json.dumps(
@@ -31,5 +31,6 @@ def warnings(manifests: list[dict]) -> list[list[str]]:
                .getPermissionWarningsByManifest(JSON.stringify(m)).catch(e=>['ERROR '+e.message]));return o}""",
             [{"manifest_version": 3, "name": "t", "version": "1", **m} for m in manifests],
         )
+        version = w.evaluate("navigator.userAgent.match(/Chrome.(\\d+)/)[1]")
         c.close()
-    return out
+    return version, out

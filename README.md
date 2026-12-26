@@ -35,7 +35,7 @@ If you make an extension, `--fail-on asks` stops a release that would switch it 
 
 ## What Chrome lets through
 
-All of this was measured with real updates in Chromium 158.
+All of this was measured with real updates in Chromium 158 and checked again in 161.
 
 | The extension has | The update adds | Chrome |
 |---|---|---|

@@ -13,7 +13,7 @@ const h = (...host_permissions) => ({ host_permissions });
 const all = h("<all_urls>");
 const answer = (...ms) => compare(ms).map((s) => (s.asks ? "asks" : "silent"));
 
-// Each line was first seen in a real Chromium 158; bench/agree.py goes on checking with new ones.
+// Each line was first seen in a real Chromium 158 and hold in 161; bench/agree.py goes on checking with new ones.
 const MEASURED = [
   ["every site, then cookies and more", all, { ...all, ...p("cookies", "scripting", "webRequest", "tabs") }, "silent"],
   ["every site, then proxy", all, { ...all, ...p("proxy") }, "silent"],
