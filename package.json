@@ -1,6 +1,6 @@
 {
   "name": "unasked",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "What can a Chrome extension gain in an update without Chrome asking you?",
   "type": "module",
   "bin": { "unasked": "bin/unasked.mjs" },

@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { after, test } from "node:test";
 import { deflateRawSync } from "node:zlib";
 import { named, open, parse } from "../site/package.js";
-import { compare, next, powers, site, warnings } from "../site/unasked.js";
+import { compare, next, powers, site, unsaid, warnings } from "../site/unasked.js";
 
 const p = (...permissions) => ({ permissions });
 const h = (...host_permissions) => ({ host_permissions });
@@ -74,10 +74,20 @@ test("what could come next", () => {
   assert.ok(!next(powers({})).quiet.includes("cookies"), "cookies do nothing without a site");
 });
 
+test("what it already has and no warning named", () => {
+  const u = (m) => unsaid(powers(m));
+  assert.deepEqual(u({ ...all, ...p("cookies", "proxy", "tabs", "privacy", "management", "storage") }), ["cookies", "proxy", "tabs"]);
+  assert.deepEqual(u(p("tabs", "webNavigation", "clipboardRead", "clipboardWrite")), []);
+  assert.deepEqual(u(p("tabs", "debugger")), ["tabs"], "debugger hides the warning for tabs");
+  assert.deepEqual(u(p("cookies", "browsingData")), ["browsingData"], "cookies do nothing without a site");
+  assert.deepEqual(u(p("proxy")), ["proxy"]);
+});
+
 test("odd manifests do not break it", () => {
   for (const m of [{}, { permissions: null }, { permissions: [1, null, { usbDevices: [] }] }, { content_scripts: [null, {}] }, { host_permissions: "x" }]) {
     assert.deepEqual(answer(m, m), ["silent"]);
     next(powers(m));
+    unsaid(powers(m));
   }
 });
 

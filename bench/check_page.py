@@ -48,6 +48,7 @@ def use(page: Page, address: str) -> None:
     page.get_by_role("button", name="An update, before and after").click()
     expect(answer).to_have_text("1 of 2 updates gained something without asking.")
     expect(page.locator(".step")).to_have_count(2)
+    expect(page.locator("#held")).to_contain_text("proxy")
 
     every = {"host_permissions": ["<all_urls>"]}
     files = page.locator("#files")

@@ -33,6 +33,8 @@ It looks in Chrome, Edge, Brave, Vivaldi and Chromium, and only reads. An extens
 
 If you make an extension, `--fail-on asks` stops a release that would switch it off for every user until they accept. `--fail-on silent` stops one that gains something quietly. `--json` gives the result to other programs. Exit codes: 0 fine, 1 stopped by `--fail-on`, 2 could not run.
 
+It also lists what an extension already has although no warning named it. An extension that reads every site and controls your proxy shows the same single warning as one that only reads.
+
 ## What Chrome lets through
 
 All of this was measured with real updates in Chromium 158 and checked again in 161.

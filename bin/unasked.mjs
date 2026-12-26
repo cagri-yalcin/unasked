@@ -3,7 +3,7 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import { basename, join } from "node:path";
 import { parseArgs, stripVTControlCharacters } from "node:util";
-import { accepted, compare, MEANING, next, powers, warnings } from "../site/unasked.js";
+import { accepted, compare, MEANING, next, powers, unsaid, warnings } from "../site/unasked.js";
 import { named, NotAnExtension, open, parse } from "../site/package.js";
 
 const HELP = `unasked                        what your installed extensions could gain without asking
@@ -67,7 +67,7 @@ async function inProfile(dir, browser) {
       if (manifest.theme || manifest.app) continue;
       const p = powers(manifest), g = recorded(s.granted_permissions);
       const granted = { ...p, api: new Set([...p.api, ...g.api]), hosts: new Set([...p.hosts, ...g.hosts]), scripts: new Set([...p.scripts, ...g.scripts]) };
-      out.push({ browser, profile: basename(dir), id, name, version: manifest.version, warnings: [...warnings(granted)], next: next(granted) });
+      out.push({ browser, profile: basename(dir), id, name, version: manifest.version, warnings: [...warnings(granted)], unsaid: unsaid(granted), next: next(granted) });
     } catch (e) { out.push({ browser, profile: basename(dir), id, name: id, error: e.message }); }
   }
   return out;
@@ -84,8 +84,8 @@ async function installed(profile) {
 
 const wrap = (names) => names.map((n) => `    ${n === "<all_urls>" ? "every site" : n}`.padEnd(42) + means(n));
 
-function future(n) {
-  const out = [];
+function future(n, held) {
+  const out = held.length ? ["  It already has these, and no warning named them:", ...wrap(held)] : [];
   if (n.quiet.length) out.push("  The next update could add these, and Chrome would not ask:", ...wrap(n.quiet));
   if (n.renamed.length) out.push(`  It could also move to the same name under another ending: ${n.renamed.map((r) => `${clean(r)}.net`).join(", ")}, and so on.`);
   if (n.loud.length) out.push(`  Chrome would ask first for: ${n.loud.map((x) => (x === "<all_urls>" ? "every site" : x)).join(", ")}`);
@@ -123,7 +123,7 @@ async function main() {
       console.log(`${clean(e.name)} ${clean(e.version ?? "")}  ${[e.browser, e.profile].filter(Boolean).join(", ")}  ${e.id}`);
       if (e.error) { console.log(`  could not be read: ${clean(e.error)}\n`); continue; }
       console.log(`  You accepted: ${e.warnings.length ? e.warnings.join("; ") : "nothing, Chrome shows no warning for it"}`);
-      console.log(future(e.next).join("\n") + "\n");
+      console.log(future(e.next, e.unsaid).join("\n") + "\n");
     }
     console.log("This is what they could do, not what they do. The store still reviews updates.");
     return;
@@ -137,13 +137,13 @@ async function main() {
     }
   }
   const manifests = found.map((x) => x.manifest), granted = accepted(manifests);
-  const result = { name: found.at(-1).name, version: manifests.at(-1).version, updates: compare(manifests), warnings: [...warnings(granted)], next: next(granted) };
+  const result = { name: found.at(-1).name, version: manifests.at(-1).version, updates: compare(manifests), warnings: [...warnings(granted)], unsaid: unsaid(granted), next: next(granted) };
   if (o.json) console.log(JSON.stringify(result, null, 2));
   else {
     console.log(`${clean(result.name)} ${clean(result.version)}\n`);
     for (const s of result.updates) console.log(say(s).join("\n") + "\n");
     if (files.length === 1) console.log(`  Chrome shows: ${result.warnings.length ? result.warnings.join("; ") : "no warning"}`);
-    console.log(future(result.next).join("\n"));
+    console.log(future(result.next, result.unsaid).join("\n"));
   }
   if (result.updates.some((s) => (fail === "asks" ? s.asks : fail === "silent" && !s.asks && s.gained.length))) process.exitCode = 1;
 }

@@ -1,4 +1,4 @@
-import { accepted, compare, MEANING, next, warnings } from "./unasked.js";
+import { accepted, compare, MEANING, next, unsaid, warnings } from "./unasked.js";
 import { open } from "./package.js";
 
 const $ = (id) => document.getElementById(id);
@@ -23,6 +23,13 @@ const EXAMPLES = {
 
 const called = (n) => (n === "<all_urls>" ? "every site" : n);
 const plural = (n, one) => `${n} ${one}${n === 1 ? "" : "s"}`;
+
+function power(name) {
+  const li = make("li"), b = make("b");
+  b.append(make("span", called(name)));
+  li.append(b, make("span", MEANING[name]));
+  return li;
+}
 
 function step(s) {
   const li = make("li", "", "step"), body = make("div");
@@ -55,12 +62,10 @@ function show(found) {
   $("slip-title").textContent = `${last.name} ${last.manifest.version ?? ""}`;
   $("agreed").replaceChildren(...(all.length ? all : ["Nothing. Chrome shows no warning for it."]).map((t) => make("li", t)));
   $("when").textContent = steps.some((s) => s.asks) ? "Accepted when it was installed, and when Chrome asked" : "Accepted when it was installed";
-  $("quiet").replaceChildren(...n.quiet.map((name) => {
-    const li = make("li"), b = make("b");
-    b.append(make("span", called(name)));
-    li.append(b, make("span", MEANING[name]));
-    return li;
-  }));
+  const held = unsaid(granted);
+  $("held").hidden = !held.length;
+  $("held-list").replaceChildren(...held.map(power));
+  $("quiet").replaceChildren(...n.quiet.map(power));
   $("renamed").textContent = n.renamed.length
     ? `It can also move to the same name under another ending, whoever owns it: ${n.renamed.slice(0, 3).map((r) => `${r}.net`).join(", ")} and the like.` : "";
   $("loud").replaceChildren(...n.loud.map((name) => make("li", MEANING[name])));

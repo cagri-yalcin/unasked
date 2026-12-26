@@ -303,5 +303,17 @@ export function next(granted) {
   return { quiet, loud, renamed };
 }
 
+/** Powers it already holds that the warnings you saw do not name. */
+export function unsaid(granted) {
+  const shown = warnings(granted), any = holdsAll(granted) || sitesOf(granted).length > 0;
+  return NEXT.filter((name) => {
+    if (!granted.api.has(name) || (NEEDS_SITE.includes(name) && !any)) return false;
+    const own = [...apiWarnings(new Set([name]), false)];
+    if (own.length && own.every((t) => shown.has(t))) return false;
+    const without = warnings({ ...granted, api: new Set([...granted.api].filter((x) => x !== name)) });
+    return [...shown].every((t) => t === ALL_TEXT || without.has(t));
+  });
+}
+
 /** Everything accepted over a list of versions. */
 export const accepted = (manifests) => manifests.map(powers).reduce(union);

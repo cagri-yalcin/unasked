@@ -54,11 +54,13 @@ button[aria-pressed=true] { background: var(--ink); color: #fff }
 .signed { border-bottom: 2px solid var(--ink); margin: 1.6rem 0 1.4rem; max-width: none; position: relative; height: 3.1rem; display: flex; align-items: end }
 .signed span { position: absolute; top: calc(100% + .25rem); font-size: .95rem }
 .signed::before { content: "You"; font: 700 2.3rem/1 var(--hand); color: var(--ink); transform: rotate(-4deg); margin-left: 1rem }
-#quiet-title { margin-top: 2.9rem }
-#quiet { display: grid; gap: .7rem }
-#quiet li { display: grid; gap: 0 }
-#quiet b { font: 700 1.35rem/1.35 var(--hand); color: var(--pen); overflow-wrap: anywhere }
-#quiet b span { background: linear-gradient(transparent 52%, var(--marker) 52% 92%, transparent 92%) }
+.signed { margin-bottom: 2.9rem }
+#held { border-bottom: 1px solid #a5bab2; padding-bottom: 1.2rem }
+#held b { color: var(--ink) } #held b span { background: none }
+.powers { display: grid; gap: .7rem }
+.powers li { display: grid; gap: 0 }
+.powers b { font: 700 1.35rem/1.35 var(--hand); color: var(--pen); overflow-wrap: anywhere }
+.powers b span { background: linear-gradient(transparent 52%, var(--marker) 52% 92%, transparent 92%) }
 #renamed { margin: 1.1rem 0 0; padding-top: 1rem; border-top: 1px solid #a5bab2 }
 #renamed:empty { display: none }
 .stop { padding-top: .3rem }
@@ -73,4 +75,4 @@ footer { margin-top: 3rem; padding-bottom: 2.5rem }
 [hidden] { display: none !important }
 
 @media (max-width: 58rem) { .top, .desk, .facts dl { grid-template-columns: 1fr } .desk { gap: 2.5rem } #steps li.step { grid-template-columns: 1fr } }
-@media (max-width: 40rem) { main, footer { padding: 0 1rem } .top { padding-top: 1.75rem } .slip { padding: 1.3rem 1.1rem 1.5rem; box-shadow: 0 6px 0 #86bda3 } #quiet b { font-size: 1.1rem } .step dl { grid-template-columns: 1fr } .step dd { margin-bottom: .4rem } }
+@media (max-width: 40rem) { main, footer { padding: 0 1rem } .top { padding-top: 1.75rem } .slip { padding: 1.3rem 1.1rem 1.5rem; box-shadow: 0 6px 0 #86bda3 } .powers b { font-size: 1.1rem } .step dl { grid-template-columns: 1fr } .step dd { margin-bottom: .4rem } }
