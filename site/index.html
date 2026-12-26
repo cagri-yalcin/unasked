@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unasked: what can a Chrome extension gain without asking you?</title>
+<meta name="description" content="Drop a Chrome extension and see which powers its next update could add without a question. Checked against real updates in a real Chromium.">
+<meta property="og:title" content="What can an extension gain without asking you?">
+<meta property="og:description" content="Drop a Chrome extension and see which powers its next update could add without a question.">
+<meta property="og:image" content="https://cagri-yalcin.github.io/unasked/card.png">
+<meta property="og:url" content="https://cagri-yalcin.github.io/unasked/">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='1' width='12' height='14' fill='%23173b2f'/%3E%3Cpath d='M4 9q2-4 3 0t4-1' stroke='%23ffd84d' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1>What can an extension gain without asking you?</h1>
+    <div>
+      <p>You accept a Chrome extension once. When an update wants more, Chrome stops and asks only if it has a new warning to show. Everything else goes through quietly.</p>
+      <form id="give">
+        <label for="files" id="drop"><strong>Choose an extension</strong> or drop it here: a .crx, a .zip or its manifest.json. Two versions show what the update gained.</label>
+        <input type="file" id="files" multiple accept=".crx,.zip,.json">
+      </form>
+      <div class="examples" role="group" aria-label="Made-up examples">
+        <span>Or look at an example:</span>
+        <button type="button" data-example="every" aria-pressed="true">Reads every site</button>
+        <button type="button" data-example="one" aria-pressed="false">Reads one site</button>
+        <button type="button" data-example="tabs" aria-pressed="false">Sees your tabs</button>
+        <button type="button" data-example="update" aria-pressed="false">An update, before and after</button>
+      </div>
+    </div>
+  </div>
+  <noscript><p>This page reads the extension in your browser and needs JavaScript for it.</p></noscript>
+
+  <p id="answer" role="status"></p>
+
+  <ol id="steps" aria-label="Updates"></ol>
+
+  <div class="desk" id="desk">
+    <section class="slip" aria-labelledby="slip-title">
+      <h2 id="slip-title"></h2>
+      <h3>You agreed to</h3>
+      <ul id="agreed"></ul>
+      <p class="signed"><span id="when"></span></p>
+      <h3 id="quiet-title">Can be added after you signed</h3>
+      <ul id="quiet"></ul>
+      <p id="renamed"></p>
+    </section>
+    <section class="stop" aria-labelledby="loud-title">
+      <h2 id="loud-title">For these, Chrome stops and asks</h2>
+      <p>The extension is switched off until you accept.</p>
+      <ul id="loud"></ul>
+    </section>
+  </div>
+
+  <section class="facts" aria-labelledby="facts-title">
+    <h2 id="facts-title">Four things Chrome lets through</h2>
+    <dl>
+      <div><dt>Every site covers almost everything</dt><dd>Once it may read all sites, an extension can add cookies, code injection, network requests, tab recording and even a proxy. The warning stays the same, so nobody is asked.</dd></div>
+      <div><dt>The ending of a name is ignored</dt><dd>Access to example.com can become access to example.net or example.co.uk. Chrome compares only the part before the ending, whoever owns the other name.</dd></div>
+      <div><dt>Accepted once, accepted for good</dt><dd>A permission that was dropped for a while can come back in a later version. Chrome remembers that you said yes.</dd></div>
+      <div><dt>Some powers never have a warning</dt><dd>Deleting your history and cookies (browsingData) shows nothing, neither at install nor in an update.</dd></div>
+    </dl>
+  </section>
+
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title">How it knows</h2>
+    <p>The rules were measured. Thousands of made-up extensions were packed, installed in a real Chromium and updated, and after each update the browser was asked whether the extension was still on. This page has to give the same answer every time.</p>
+    <p>It says what an extension could do, not that it does it or that it means harm. The Chrome Web Store still reviews updates, and a new permission can be there for a good reason.</p>
+    <p>Your file is read here in the browser and is not sent anywhere. The <a href="https://github.com/cagri-yalcin/unasked">command line version</a> checks every extension installed on your computer at once.</p>
+  </section>
+</main>
+<footer>
+  <p>By <a href="https://github.com/cagri-yalcin">İbrahim Çağrı Yalçın</a>, developed with Claude (AI). MIT licence. Not connected with Google.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

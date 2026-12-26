@@ -1,0 +1,76 @@
+@font-face { font-family: "Bricolage Grotesque"; src: url(fonts/bricolage-grotesque.woff2) format("woff2"); font-weight: 200 800; font-display: swap }
+@font-face { font-family: Kalam; src: url(fonts/kalam-bold.woff2) format("woff2"); font-weight: 700; font-display: swap }
+
+:root {
+  --wall: #a9d6c0;
+  --ink: #12322a;
+  --slip: #fff;
+  --marker: #ffd84d;
+  --pen: #1b3fae;
+  --stop: #9c1f2e;
+  --hand: Kalam, "Segoe Print", "Comic Sans MS", cursive;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 400 1.0625rem/1.5 "Bricolage Grotesque", system-ui, sans-serif }
+main, footer { max-width: 76rem; margin: 0 auto; padding: 0 1.5rem }
+h1 { font-size: clamp(2.3rem, 5.4vw, 4.4rem); font-weight: 800; line-height: .98; letter-spacing: -.035em; margin: 0; text-wrap: balance }
+h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.2; margin: 0 }
+h3 { font-size: 1.05rem; font-weight: 700; margin: 1.3rem 0 .4rem }
+p { margin: 0 0 1rem; max-width: 66ch }
+a { color: inherit; text-underline-offset: .2em }
+ul, ol { list-style: none; margin: 0; padding: 0 }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px }
+
+.top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem 3.5rem; padding: 2.75rem 0 0; align-items: start }
+#give { position: relative }
+#drop { display: block; border: 2px dashed var(--ink); padding: 1rem 1.1rem; cursor: pointer }
+#drop strong { text-decoration: underline; text-underline-offset: .2em }
+#drop:hover, .over #drop { background: var(--marker) }
+#files { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer }
+#give:focus-within #drop { outline: 3px solid var(--pen); outline-offset: 3px }
+.examples { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: 1rem }
+.examples span { flex-basis: 100% }
+button { font: inherit; font-size: 1rem; color: var(--ink); background: transparent; border: 2px solid var(--ink); padding: .3rem .75rem; cursor: pointer }
+button:hover { background: #c9e8da }
+button[aria-pressed=true] { background: var(--ink); color: #fff }
+
+#answer { font-size: clamp(1.3rem, 2.6vw, 1.8rem); font-weight: 700; line-height: 1.25; margin: 2.5rem 0 1.5rem; min-height: 1.25em; max-width: 44ch }
+#answer.wrong { color: var(--stop) }
+
+#steps li.step { border-top: 2px solid var(--ink); padding: 1rem 0 1.25rem; display: grid; grid-template-columns: 11rem 1fr; gap: .5rem 2rem }
+.step b { font-size: 1.15rem }
+.step .way { font-weight: 700 }
+.step .way mark { background: var(--marker); color: inherit; padding: .1em .35em }
+.step .way.asks { color: var(--stop) }
+.step dl { display: grid; grid-template-columns: minmax(10rem, auto) 1fr; gap: .2rem 1.5rem; margin: .6rem 0 0 }
+.step dt { font-weight: 700; overflow-wrap: anywhere } .step dd { margin: 0 }
+.step p { margin: .6rem 0 0 } .step .way { margin: 0 }
+#steps { margin-bottom: 2rem }
+
+.desk { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 3rem; align-items: start }
+.slip { background: var(--slip); padding: 1.8rem 2rem 2rem; box-shadow: 0 1px 0 #6ea48b, 10px 12px 0 #86bda3 }
+.slip h2 { overflow-wrap: anywhere }
+#agreed li { padding: .15rem 0 }
+.signed { border-bottom: 2px solid var(--ink); margin: 1.6rem 0 1.4rem; max-width: none; position: relative; height: 3.1rem; display: flex; align-items: end }
+.signed span { position: absolute; top: calc(100% + .25rem); font-size: .95rem }
+.signed::before { content: "You"; font: 700 2.3rem/1 var(--hand); color: var(--ink); transform: rotate(-4deg); margin-left: 1rem }
+#quiet-title { margin-top: 2.9rem }
+#quiet { display: grid; gap: .7rem }
+#quiet li { display: grid; gap: 0 }
+#quiet b { font: 700 1.35rem/1.35 var(--hand); color: var(--pen); overflow-wrap: anywhere }
+#quiet b span { background: linear-gradient(transparent 52%, var(--marker) 52% 92%, transparent 92%) }
+#renamed { margin: 1.1rem 0 0; padding-top: 1rem; border-top: 1px solid #a5bab2 }
+#renamed:empty { display: none }
+.stop { padding-top: .3rem }
+.stop h2 { color: var(--stop); margin-bottom: .5rem }
+#loud li { border-top: 1px solid #5e9179; padding: .45rem 0; overflow-wrap: anywhere }
+
+.facts, .how { margin-top: 4rem }
+.facts dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 3rem; margin: 1.2rem 0 0 }
+.facts dt { font-weight: 700; font-size: 1.15rem } .facts dd { margin: .2rem 0 0; max-width: 52ch }
+.how h2 { margin-bottom: .8rem }
+footer { margin-top: 3rem; padding-bottom: 2.5rem }
+[hidden] { display: none !important }
+
+@media (max-width: 58rem) { .top, .desk, .facts dl { grid-template-columns: 1fr } .desk { gap: 2.5rem } #steps li.step { grid-template-columns: 1fr } }
+@media (max-width: 40rem) { main, footer { padding: 0 1rem } .top { padding-top: 1.75rem } .slip { padding: 1.3rem 1.1rem 1.5rem; box-shadow: 0 6px 0 #86bda3 } #quiet b { font-size: 1.1rem } .step dl { grid-template-columns: 1fr } .step dd { margin-bottom: .4rem } }

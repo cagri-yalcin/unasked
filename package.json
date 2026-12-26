@@ -1,0 +1,14 @@
+{
+  "name": "unasked",
+  "version": "0.1.0",
+  "description": "What can a Chrome extension gain in an update without Chrome asking you?",
+  "type": "module",
+  "bin": { "unasked": "bin/unasked.mjs" },
+  "files": ["bin", "site/unasked.js", "site/package.js", "site/suffixes.js"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20.12" },
+  "repository": "github:cagri-yalcin/unasked",
+  "author": "İbrahim Çağrı Yalçın",
+  "license": "MIT",
+  "private": true
+}
